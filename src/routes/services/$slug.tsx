@@ -130,6 +130,11 @@ function ServiceDetail() {
                 <a href={PHONE_HREF} className={cn(buttonVariants({ variant: "navy" }))}>
                   Call {PHONE_DISPLAY}
                 </a>
+                {["drain-cleaning-rooter-service", "hydro-jetter", "camera-inspection", "trenchless-sewer-replacement", "water-heaters"].includes(service.slug) ? (
+                  <Link to="/sewer-drain-cost-estimator" className={cn(buttonVariants({ variant: "outline" }))}>
+                    Ballpark cost estimator
+                  </Link>
+                ) : null}
               </div>
             </div>
           </div>
