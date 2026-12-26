@@ -30,11 +30,6 @@ function ServicesPage() {
           title="Plumbing services built around the right diagnosis."
           intro="Tell us what is happening. We’ll inspect it, explain the options, and provide a free estimate before any work begins."
         />
-        <p className="shell pb-6 text-sm">
-          <Link to="/sewer-drain-cost-estimator" className="font-semibold text-navy underline underline-offset-4">
-            Drain, sewer, and water heater cost estimator
-          </Link>
-        </p>
         <section>
           <div className="shell">
             {services.map((service) => (

@@ -21,7 +21,6 @@ import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PropertyManagersRouteImport } from './routes/property-managers'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as ServiceAreasRouteImport } from './routes/service-areas'
-import { Route as SewerDrainCostEstimatorRouteImport } from './routes/sewer-drain-cost-estimator'
 import { Route as ArticlesIndexRouteImport } from './routes/articles/index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles/$slug'
 import { Route as ServiceSlugRouteImport } from './routes/service/$slug'
@@ -89,11 +88,6 @@ const ServiceAreasRoute = ServiceAreasRouteImport.update({
   path: '/service-areas',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SewerDrainCostEstimatorRoute = SewerDrainCostEstimatorRouteImport.update({
-  id: '/sewer-drain-cost-estimator',
-  path: '/sewer-drain-cost-estimator',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ArticlesIndexRoute = ArticlesIndexRouteImport.update({
   id: '/articles/',
   path: '/articles/',
@@ -138,7 +132,6 @@ export interface FileRoutesByFullPath {
   '/property-managers': typeof PropertyManagersRoute
   '/reviews': typeof ReviewsRoute
   '/service-areas': typeof ServiceAreasRoute
-  '/sewer-drain-cost-estimator': typeof SewerDrainCostEstimatorRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/service/$slug': typeof ServiceSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -159,7 +152,6 @@ export interface FileRoutesByTo {
   '/property-managers': typeof PropertyManagersRoute
   '/reviews': typeof ReviewsRoute
   '/service-areas': typeof ServiceAreasRoute
-  '/sewer-drain-cost-estimator': typeof SewerDrainCostEstimatorRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/service/$slug': typeof ServiceSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -181,7 +173,6 @@ export interface FileRoutesById {
   '/property-managers': typeof PropertyManagersRoute
   '/reviews': typeof ReviewsRoute
   '/service-areas': typeof ServiceAreasRoute
-  '/sewer-drain-cost-estimator': typeof SewerDrainCostEstimatorRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/service/$slug': typeof ServiceSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -204,7 +195,6 @@ export interface FileRouteTypes {
     | '/property-managers'
     | '/reviews'
     | '/service-areas'
-    | '/sewer-drain-cost-estimator'
     | '/articles/$slug'
     | '/service/$slug'
     | '/services/$slug'
@@ -225,7 +215,6 @@ export interface FileRouteTypes {
     | '/property-managers'
     | '/reviews'
     | '/service-areas'
-    | '/sewer-drain-cost-estimator'
     | '/articles/$slug'
     | '/service/$slug'
     | '/services/$slug'
@@ -246,7 +235,6 @@ export interface FileRouteTypes {
     | '/property-managers'
     | '/reviews'
     | '/service-areas'
-    | '/sewer-drain-cost-estimator'
     | '/articles/$slug'
     | '/service/$slug'
     | '/services/$slug'
@@ -268,7 +256,6 @@ export interface RootRouteChildren {
   PropertyManagersRoute: typeof PropertyManagersRoute
   ReviewsRoute: typeof ReviewsRoute
   ServiceAreasRoute: typeof ServiceAreasRoute
-  SewerDrainCostEstimatorRoute: typeof SewerDrainCostEstimatorRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
   ServiceSlugRoute: typeof ServiceSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
@@ -363,13 +350,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServiceAreasRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sewer-drain-cost-estimator': {
-      id: '/sewer-drain-cost-estimator'
-      path: '/sewer-drain-cost-estimator'
-      fullPath: '/sewer-drain-cost-estimator'
-      preLoaderRoute: typeof SewerDrainCostEstimatorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/articles/': {
       id: '/articles/'
       path: '/articles'
@@ -428,7 +408,6 @@ const rootRouteChildren: RootRouteChildren = {
   PropertyManagersRoute: PropertyManagersRoute,
   ReviewsRoute: ReviewsRoute,
   ServiceAreasRoute: ServiceAreasRoute,
-  SewerDrainCostEstimatorRoute: SewerDrainCostEstimatorRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
   ServiceSlugRoute: ServiceSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,

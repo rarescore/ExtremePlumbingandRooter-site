@@ -3,7 +3,6 @@ import { PageHero } from "@/components/layout/PageHero";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { buttonVariants } from "@/components/ui/button";
 import { formatArticleDate, getArticle, relatedArticles, sanitizeArticleHtml } from "@/lib/articles";
-import { BUSINESS_ID, LOGO_URL } from "@/lib/schema-ids";
 import { serviceForArticle } from "@/lib/service-articles";
 import { COMPANY, PHONE_DISPLAY, PHONE_HREF, SITE_URL, canonical } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -39,14 +38,8 @@ function ArticlePage() {
     headline: article.title,
     datePublished: article.publishedAt.replace(" ", "T"),
     description: article.metaDescription || article.excerpt,
-    author: { "@type": "Organization", "@id": BUSINESS_ID, name: COMPANY, url: SITE_URL },
-    publisher: {
-      "@type": "Organization",
-      "@id": BUSINESS_ID,
-      name: COMPANY,
-      url: SITE_URL,
-      logo: { "@type": "ImageObject", url: LOGO_URL },
-    },
+    author: { "@type": "Organization", name: COMPANY },
+    publisher: { "@type": "Organization", name: COMPANY, url: SITE_URL },
     mainEntityOfPage: canonical(`/articles/${article.slug}`),
     image: `${SITE_URL}${article.image}`,
   };

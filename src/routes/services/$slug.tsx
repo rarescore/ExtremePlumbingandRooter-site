@@ -1,4 +1,3 @@
-import { SERVICE_SEO_TITLES } from "@/lib/seo-titles";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { CtaBand } from "@/components/CtaBand";
@@ -7,7 +6,6 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { buttonVariants } from "@/components/ui/button";
 import { PHONE_DISPLAY, PHONE_HREF, SITE_URL, canonical, getService, services } from "@/lib/site";
 import { articlesForService } from "@/lib/service-articles";
-import { BUSINESS_ID } from "@/lib/schema-ids";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/services/$slug")({
@@ -20,12 +18,8 @@ export const Route = createFileRoute("/services/$slug")({
     const service = loaderData?.service;
     return {
       meta: [
-        {
-          title:
-            (service && SERVICE_SEO_TITLES[service.slug]) ??
-            `${service?.title ?? "Service"} in Los Angeles | Extreme Plumbing`,
-        },
-        { name: "description", content: service?.metaDescription ?? service?.description ?? "" },
+        { title: `${service?.title ?? "Service"} in Los Angeles | Extreme Plumbing` },
+        { name: "description", content: service?.description ?? "" },
       ],
       links: service ? [{ rel: "canonical", href: canonical(`/services/${service.slug}`) }] : [],
     };
@@ -41,7 +35,7 @@ function ServiceDetail() {
 
   const url = canonical(`/services/${service.slug}`);
   // Page-specific Service + BreadcrumbList schema. Values come only from this page's own
-  // H1 (service.title), on-page description copy (service.description) and canonical URL.
+  // H1 (service.title), meta description (service.description) and canonical URL.
   const serviceSchema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -53,7 +47,6 @@ function ServiceDetail() {
         description: service.description,
         provider: {
           "@type": "Plumber",
-          "@id": BUSINESS_ID,
           name: "Extreme Plumbing & Rooter, Inc.",
           url: SITE_URL,
           telephone: PHONE_HREF.replace("tel:", ""),
@@ -130,11 +123,6 @@ function ServiceDetail() {
                 <a href={PHONE_HREF} className={cn(buttonVariants({ variant: "navy" }))}>
                   Call {PHONE_DISPLAY}
                 </a>
-                {["drain-cleaning-rooter-service", "hydro-jetter", "camera-inspection", "trenchless-sewer-replacement", "water-heaters"].includes(service.slug) ? (
-                  <Link to="/sewer-drain-cost-estimator" className={cn(buttonVariants({ variant: "outline" }))}>
-                    Ballpark cost estimator
-                  </Link>
-                ) : null}
               </div>
             </div>
           </div>

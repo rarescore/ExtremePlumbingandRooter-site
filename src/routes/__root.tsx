@@ -3,7 +3,6 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { Analytics } from "@/components/Analytics";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { EMAIL, LICENSE_NUMBER, PHONE_HREF, SITE_URL, areas, socialLinks } from "@/lib/site";
-import { BUSINESS_ID, LOGO_URL, WEBSITE_ID } from "@/lib/schema-ids";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "Extreme Plumbing & Rooter";
@@ -13,15 +12,13 @@ const DESCRIPTION =
 const businessSchema = {
   "@context": "https://schema.org",
   "@type": "Plumber",
-  "@id": BUSINESS_ID,
   name: "Extreme Plumbing & Rooter, Inc.",
   url: SITE_URL,
   telephone: PHONE_HREF.replace("tel:", ""),
   email: EMAIL,
   foundingDate: "1997",
   priceRange: "$$",
-  image: LOGO_URL,
-  logo: LOGO_URL,
+  image: `${SITE_URL}/media/logo.png`,
   identifier: {
     "@type": "PropertyValue",
     name: "California contractor license",
@@ -43,10 +40,8 @@ const businessSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": WEBSITE_ID,
   name: APP_NAME,
   url: SITE_URL,
-  publisher: { "@id": BUSINESS_ID },
 };
 
 export const Route = createRootRoute({
