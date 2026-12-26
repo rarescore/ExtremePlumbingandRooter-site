@@ -7,6 +7,7 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { buttonVariants } from "@/components/ui/button";
 import { PHONE_DISPLAY, PHONE_HREF, SITE_URL, canonical, getService, services } from "@/lib/site";
 import { articlesForService } from "@/lib/service-articles";
+import { BUSINESS_ID } from "@/lib/schema-ids";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/services/$slug")({
@@ -52,6 +53,7 @@ function ServiceDetail() {
         description: service.description,
         provider: {
           "@type": "Plumber",
+          "@id": BUSINESS_ID,
           name: "Extreme Plumbing & Rooter, Inc.",
           url: SITE_URL,
           telephone: PHONE_HREF.replace("tel:", ""),
